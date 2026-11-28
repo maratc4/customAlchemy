@@ -12,7 +12,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 
-public class ItemRegistry {
+public final class ItemRegistry {
     public static Item CUSTOM_WART = register(new CustomWart(BlockRegistry.CUSTOM_WART, new Item.Properties()), CustomWart.id);
     public static Item MOLASSES = register(new Molasses(BlockRegistry.MOLASSES, new Item.Properties()), Molasses.id);
 
