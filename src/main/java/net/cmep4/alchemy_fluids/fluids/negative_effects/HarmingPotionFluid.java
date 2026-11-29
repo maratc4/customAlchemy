@@ -1,5 +1,6 @@
 package net.cmep4.alchemy_fluids.fluids.negative_effects;
 
+import net.cmep4.alchemy_fluids.fluids.mixed_effects.TurtleMasterPotionFluid;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.Item;
@@ -8,6 +9,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
@@ -76,5 +78,39 @@ public class HarmingPotionFluid extends FlowingFluid {
     @Override
     public int getAmount(FluidState fluidState) {
         return 0;
+    }
+
+    public static class Flowing extends HarmingPotionFluid {
+        public static final String id = "flowing_harming_potion";
+
+        @Override
+        protected void createFluidStateDefinition(StateDefinition.Builder<Fluid, FluidState> builder) {
+            super.createFluidStateDefinition(builder);
+            builder.add(LEVEL);
+        }
+
+        @Override
+        public int getAmount(FluidState fluidState) {
+            return fluidState.getValue(LEVEL);
+        }
+
+        @Override
+        public boolean isSource(FluidState fluidState) {
+            return false;
+        }
+    }
+
+    public static class Source extends HarmingPotionFluid {
+        public static final String id = "harming_potion";
+
+        @Override
+        public int getAmount(FluidState fluidState) {
+            return 8;
+        }
+
+        @Override
+        public boolean isSource(FluidState fluidState) {
+            return true;
+        }
     }
 }
